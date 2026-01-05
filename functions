@@ -1,0 +1,40 @@
+1. What is the use of functions in SQL?
+  SQL functions are used to perform calculations, manipulate data, and return a single value. They help in processing data inside queries,
+making SQL more powerful and efficient
+==>To perform calculations
+     Example: sum, average, count, maximum, minimum
+==>To manipulate data
+     Modify or format data (text, numbers, dates)
+==>To handle NULL values
+    Replace or manage NULL data
+==>To work with date and time
+    Get current date, extract year/month/day
+==>To simplify complex queries
+    Reduces repeated logic and improves readability
+2. Write a Function which takes argument as product id and return the product name from products table
+
+create database product;
+use product;
+create table products(productid int,productname varchar(20),productprice int);
+select * from products;
+insert into products values(101,'laptop',235),(102,'Desktop',350),(103,'Monitor',350),(104,'phones',500);
+insert into products values(101,'laptop LENOVO',45000),(101,'DELL',35000),(101,'Acces',20000);
+DELIMITER //
+CREATE FUNCTION getproductname(p_productid int)
+returns varchar(20)
+deterministic
+begin
+declare product_name varchar(20);
+select productname into product_name from products where productid=p_productid
+limit 1;
+return product_name;
+END //
+DELIMITER ;
+
+select getproductname(101);
+
+SELECT DISTINCT getproductName(productid) AS product_name
+FROM products;
+
+
+
